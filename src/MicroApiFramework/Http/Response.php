@@ -5,9 +5,9 @@ namespace MicroApiFramework\Http;
 class Response {
     
     public function __construct(
-        private mixed $data,
-        private int $statusCode = HttpStatus::OK,
-        private array $headers = []
+        protected mixed $data,
+        protected int $statusCode = HttpStatus::OK,
+        protected array $headers = []
     ) {}
 
     public function send(): void {

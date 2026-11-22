@@ -7,7 +7,8 @@ use MicroApiFramework\Exceptions\ResponseException;
 use MicroApiFramework\Http\HttpStatus;
 use MicroApiFramework\Http\Request;
 use MicroApiFramework\Http\Response;
-use MicroApiFramework\Processing\Validators\ProcessValidator;
+use MicroApiFramework\Processing\Validation\ProcessValidator;
+use MicroApiFramework\Processing\Validation\Validator;
 use MicroApiFramework\Routing\Route;
 use Throwable;
 use TypeError;
@@ -41,7 +42,8 @@ class RequestHandler {
         }
         ProcessValidator::validateController($controller);
 
-        $controller->validate($this->request, $this->route->getQueryParams(), $this->route->getBody());
+        Validator::validate($this->route->getQueryParams(), $this->request->getQueryParams());
+        Validator::validate($this->route->getBody(), $this->request->getBody(), 'body');
 
         $handler = [$controller, $this->route->getAction()];
         $params = $this->route->getUriParams($this->request->getUri());

@@ -6,17 +6,17 @@ use MicroApiFramework\Routing\Route;
 
 class RouteCollection {
 
-    private array $routes = [];
+    protected array $routes = [];
 
-    public function getAll(): array {
+    final public function getAll(): array {
         return $this->routes;
     }
 
-    public function add(string $name, Route $route): void {
+    final public function add(string $name, Route $route): void {
         $this->routes[$name] = $route;
     }
 
-    public function find(string $method, string $uri): ?Route {
+    final public function find(string $method, string $uri): ?Route {
         foreach ($this->routes as $route) {
             if ($route->matches($method, $uri)) {
                 return $route;

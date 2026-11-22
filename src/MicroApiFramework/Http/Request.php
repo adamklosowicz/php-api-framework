@@ -5,10 +5,10 @@ namespace MicroApiFramework\Http;
 class Request {
     
     public function __construct(
-        private string $method,
-        private string $uri,
-        private array $queryParams,
-        private array $body
+        protected string $method,
+        protected string $uri,
+        protected array $queryParams,
+        protected array $body
     ) {}
 
     public static function capture(): self {

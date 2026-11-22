@@ -1,6 +1,6 @@
 <?php
 
-namespace MicroApiFramework\Processing\Validators;
+namespace MicroApiFramework\Processing\Validation;
 
 use MicroApiFramework\Exceptions\ResponseException;
 use MicroApiFramework\Http\HttpStatus;

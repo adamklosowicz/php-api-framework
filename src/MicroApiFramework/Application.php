@@ -8,7 +8,7 @@ use MicroApiFramework\Routing\Router;
 
 class Application {
 
-    public static function run(string $configYmlPath): void {
+    final public static function run(string $configYmlPath): void {
         $config = new Config($configYmlPath);
         $router = new Router($config);
 

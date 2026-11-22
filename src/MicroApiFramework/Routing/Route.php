@@ -8,12 +8,12 @@ use MicroApiFramework\Processing\Controller;
 class Route {
 
     public function __construct(
-        private string $method,
-        private string $path,
-        private string $controller,
-        private string $action,
-        private array $queryParams,
-        private array $body
+        protected string $method,
+        protected string $path,
+        protected string $controller,
+        protected string $action,
+        protected array $queryParams,
+        protected array $body
     ) {}
 
     public function getMethod(): string {
@@ -36,7 +36,7 @@ class Route {
         return $this->body;
     }
 
-    public function matches(string $method, string $uri): bool {
+    final public function matches(string $method, string $uri): bool {
         if ($this->method !== strtoupper($method)) {
             return false;
         }
@@ -44,7 +44,7 @@ class Route {
         return (bool) preg_match($pattern, $uri);
     }
 
-    public function getUriParams(string $uri): array {
+    final public function getUriParams(string $uri): array {
         preg_match_all('/\{([a-zA-Z_][a-zA-Z0-9_]*)\}/', $this->path, $parameterNames);
         $pattern = $this->getPathPattern();
         preg_match($pattern, $uri, $matches);
@@ -52,7 +52,7 @@ class Route {
         return array_combine($parameterNames[1], $matches) ?: [];
     }
 
-    protected function getPathPattern(): string {
+    final protected function getPathPattern(): string {
         $path = preg_quote($this->path, '#');
         $pattern = preg_replace('/\\\\\{[a-zA-Z_][a-zA-Z0-9_]*\\\\\}/', '([^/]+)', $path);
         return "#^$pattern$#";

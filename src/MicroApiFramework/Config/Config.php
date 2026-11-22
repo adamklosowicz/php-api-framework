@@ -8,8 +8,8 @@ use Symfony\Component\Yaml\Yaml;
 
 class Config {
 
-    private bool $debug = false;
-    private ?RouteCollection $routes = null;
+    protected bool $debug = false;
+    protected ?RouteCollection $routes = null;
 
     public function __construct(string $configYmlPath) {
         $config = Yaml::parseFile($configYmlPath);

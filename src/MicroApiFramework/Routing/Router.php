@@ -10,7 +10,7 @@ use MicroApiFramework\Processing\RequestHandler;
 class Router {
 
     public function __construct(
-        private Config $config
+        protected Config $config
     ) {}
 
     public function process(Request $request): Response {
