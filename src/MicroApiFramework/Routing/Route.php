@@ -2,6 +2,8 @@
 
 namespace MicroApiFramework\Routing;
 
+use Exception;
+use MicroApiFramework\Auth\Authentication\AuthenticatorInterface;
 use MicroApiFramework\Http\Request;
 use MicroApiFramework\Processing\Controller;
 
@@ -10,6 +12,8 @@ class Route {
     public function __construct(
         protected string $method,
         protected string $path,
+        protected ?string $authenticator,
+        protected ?string $role,
         protected string $controller,
         protected string $action,
         protected array $queryParams,
@@ -18,6 +22,21 @@ class Route {
 
     public function getMethod(): string {
         return $this->method;
+    }
+
+    public function getAuthenticatorObject(Request $request): ?AuthenticatorInterface {
+        if (!is_null($this->authenticator)) {
+            try {
+                return new $this->authenticator($request);
+            } catch (Exception $ex) {
+                return null;
+            }
+        }
+        return null;
+    }
+
+    public function getRole(): string {
+        return $this->role ?? '';
     }
 
     public function getControllerObject(Request $request): Controller {

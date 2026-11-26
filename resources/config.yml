@@ -1,5 +1,12 @@
 debug: true
 
+database:
+  driver: mysql
+  host: 127.0.0.1
+  name: test
+  user: root
+  password: root
+
 routes:
   - name: getAllUsers
     method: GET
@@ -19,5 +26,7 @@ routes:
   - name: getUser
     method: GET
     path: /users/{id}
+    authenticator: MicroApiFramework\Auth\Authentication\ApiKeyAuthenticator
+    role: ROLE_USER
     controller: ExampleApp\Controllers\ExampleController
     action: show

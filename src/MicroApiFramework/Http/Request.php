@@ -2,11 +2,16 @@
 
 namespace MicroApiFramework\Http;
 
+use MicroApiFramework\Auth\User\UserInterface;
+
 class Request {
+
+    protected ?UserInterface $user = null;
     
     public function __construct(
         protected string $method,
         protected string $uri,
+        protected array $headers,
         protected array $queryParams,
         protected array $body
     ) {}
@@ -17,6 +22,7 @@ class Request {
         return new self(
             $_SERVER['REQUEST_METHOD'],
             parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH),
+            getallheaders() ?? [],
             $_GET,
             $body
         );
@@ -30,11 +36,32 @@ class Request {
         return $this->uri;
     }
 
+    public function getHeader(string $name): ?string {
+        foreach ($this->headers as $key => $value) {
+            if (strcasecmp($key, $name) === 0) {
+                return is_string($value) ? $value : null;
+            }
+        }
+        return null;
+    }
+
     public function getQueryParams(): array {
         return $this->queryParams;
     }
 
     public function getBody(): array {
         return $this->body;
+    }
+
+    public function setUser(UserInterface $user): void {
+        $this->user = $user;
+    }
+
+    public function getUser(): ?UserInterface {
+        return $this->user;
+    }
+
+    public function isAuthenticated(): bool {
+        return !is_null($this->user);
     }
 }
