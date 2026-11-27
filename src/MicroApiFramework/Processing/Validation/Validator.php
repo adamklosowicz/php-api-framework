@@ -6,6 +6,7 @@ use MicroApiFramework\Exceptions\ResponseException;
 use MicroApiFramework\Http\HttpStatus;
 use MicroApiFramework\Processing\Validation\Rules\MaxRule;
 use MicroApiFramework\Processing\Validation\Rules\MinRule;
+use MicroApiFramework\Processing\Validation\Rules\PatternRule;
 use MicroApiFramework\Processing\Validation\Rules\RequiredRule;
 use MicroApiFramework\Processing\Validation\Rules\TypeRule;
 
@@ -15,10 +16,11 @@ class Validator {
         'required' => RequiredRule::class, // has to be first!
         'type' => TypeRule::class,
         'min' => MinRule::class,
-        'max' => MaxRule::class
+        'max' => MaxRule::class,
+        'pattern' => PatternRule::class
     ];
 
-    public static function validate(array $fields, array $data, string $fieldsType = "query"): void {
+    public static function validate(array $fields, array $data, string $fieldsType = 'query'): void {
         $issues = [];
         $i = 0;
 

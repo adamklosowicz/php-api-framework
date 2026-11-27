@@ -3,7 +3,6 @@
 namespace MicroApiFramework\Routing;
 
 use MicroApiFramework\Auth\AuthEntity;
-use MicroApiFramework\Exceptions\ResponseException;
 use MicroApiFramework\Http\Request;
 use MicroApiFramework\Processing\Controller;
 
@@ -31,11 +30,11 @@ class Route {
         return $this->action;
     }
 
-    public function getAuthEntity(): AuthEntity {
+    public function getAuthEntity(): ?AuthEntity {
         if (!is_null($this->authEntity)) {
             return $this->authEntity;
         }
-        throw new ResponseException(debugMsg: 'Auth entity unavailable.');
+        return null;
     }
 
     public function getQueryParams(): array {

@@ -7,15 +7,24 @@ use MicroApiFramework\Auth\Authentication\AuthenticatorInterface;
 use MicroApiFramework\Auth\Authorization\AuthorizationInterface;
 use MicroApiFramework\Exceptions\ResponseException;
 use MicroApiFramework\Http\Request;
-use MicroApiFramework\Processing\Controller;
 
 class AuthEntity {
 
     public function __construct(
         protected ?string $authenticationHandler,
+        protected bool $authenticationRequired,
         protected ?string $authorizationHandler,
+        protected bool $authorizationRequired,
         protected ?string $role,
     ) {}
+
+    public function isAuthenticationRequired(): bool {
+        return $this->authenticationRequired;
+    }
+
+    public function isAuthorizationRequired(): bool {
+        return $this->authorizationRequired;
+    }
 
     public function getAuthenticationHandler(Request $request): AuthenticatorInterface {
         if (!is_null($this->authenticationHandler)) {

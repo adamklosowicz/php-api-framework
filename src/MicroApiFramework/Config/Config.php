@@ -2,7 +2,6 @@
 
 namespace MicroApiFramework\Config;
 
-use Error;
 use Exception;
 use MicroApiFramework\Auth\AuthEntity;
 use MicroApiFramework\Routing\Route;
@@ -40,7 +39,9 @@ class Config {
             foreach ($config['authEntities'] as $name => $entity) {
                 $authEntities[$name] = new AuthEntity(
                     $entity['authenticationHandler'] ?? null,
+                    isset($entity['authenticationHandler']),
                     $entity['authorizationHandler'] ?? null,
+                    isset($entity['authorizationHandler']),
                     $entity['role'] ?? null
                 );
             }
