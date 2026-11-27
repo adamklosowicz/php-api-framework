@@ -32,6 +32,6 @@ routes:
   - name: getUser
     method: GET
     path: /users/{id}
-    authEntity: auth12
     controller: ExampleApp\Controllers\ExampleController
     action: show
+    authEntity: auth1
