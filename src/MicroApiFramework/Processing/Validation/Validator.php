@@ -11,14 +11,14 @@ use MicroApiFramework\Processing\Validation\Rules\TypeRule;
 
 class Validator {
 
-    static protected array $orderedRuleMap = [
+    protected static array $orderedRuleMap = [
         'required' => RequiredRule::class, // has to be first!
         'type' => TypeRule::class,
         'min' => MinRule::class,
         'max' => MaxRule::class
     ];
 
-    static public function validate(array $fields, array $data, string $fieldsType = "query"): void {
+    public static function validate(array $fields, array $data, string $fieldsType = "query"): void {
         $issues = [];
         $i = 0;
 

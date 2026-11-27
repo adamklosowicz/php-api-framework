@@ -25,7 +25,7 @@ class BearerAuthenticator implements AuthenticatorInterface {
         $token = $provider->findByHash($token);
 
         if (is_null($token)) {
-            throw new ResponseException('Invalid bearer token.');
+            throw new ResponseException('Authentication failed.');
         }
         return $token->getUser();
     }

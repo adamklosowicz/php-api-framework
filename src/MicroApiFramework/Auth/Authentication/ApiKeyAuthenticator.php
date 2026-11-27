@@ -21,7 +21,7 @@ class ApiKeyAuthenticator implements AuthenticatorInterface {
         $token = $provider->findByHash($apiKey);
 
         if (is_null($token)) {
-            throw new ResponseException('Invalid API key.');
+            throw new ResponseException('Authentication failed.');
         }
         return $token->getUser();
     }

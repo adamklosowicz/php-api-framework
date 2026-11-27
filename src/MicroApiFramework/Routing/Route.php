@@ -2,8 +2,10 @@
 
 namespace MicroApiFramework\Routing;
 
-use Exception;
+use Error;
 use MicroApiFramework\Auth\Authentication\AuthenticatorInterface;
+use MicroApiFramework\Auth\Authorization\AuthorizationInterface;
+use MicroApiFramework\Exceptions\ResponseException;
 use MicroApiFramework\Http\Request;
 use MicroApiFramework\Processing\Controller;
 
@@ -12,7 +14,8 @@ class Route {
     public function __construct(
         protected string $method,
         protected string $path,
-        protected ?string $authenticator,
+        protected ?string $authentication,
+        protected ?string $authorization,
         protected ?string $role,
         protected string $controller,
         protected string $action,
@@ -24,15 +27,32 @@ class Route {
         return $this->method;
     }
 
-    public function getAuthenticatorObject(Request $request): ?AuthenticatorInterface {
-        if (!is_null($this->authenticator)) {
+    public function getAuthenticationHandler(Request $request): AuthenticatorInterface {
+        if (!is_null($this->authentication)) {
             try {
-                return new $this->authenticator($request);
-            } catch (Exception $ex) {
-                return null;
+                return new $this->authentication($request);
+            } catch (Error $ex) {
+                throw new ResponseException(
+                    debugMsg: "Invalid authencation handler: {$ex->getMessage()}",
+                    trace: $ex->getTrace()
+                );
             }
         }
-        return null;
+        throw new ResponseException(debugMsg: 'Missing authencation handler.');
+    }
+
+    public function getAuthorizationHandler(): AuthorizationInterface {
+        if (!is_null($this->authorization)) {
+            try {
+                return new $this->authorization();
+            } catch (Error $ex) {
+                throw new ResponseException(
+                    debugMsg: "Invalid authorization handler: {$ex->getMessage()}",
+                    trace: $ex->getTrace()
+                );
+            }
+        }
+        throw new ResponseException(debugMsg: 'Missing authorization handler.');
     }
 
     public function getRole(): string {

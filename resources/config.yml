@@ -26,7 +26,8 @@ routes:
   - name: getUser
     method: GET
     path: /users/{id}
-    authenticator: MicroApiFramework\Auth\Authentication\ApiKeyAuthenticator
+    authentication_handler: MicroApiFramework\Auth\Authentication\ApiKeyAuthenticator
+    authorization_handler: MicroApiFramework\Auth\Authorization\RoleAuthorization
     role: ROLE_USER
     controller: ExampleApp\Controllers\ExampleController
     action: show

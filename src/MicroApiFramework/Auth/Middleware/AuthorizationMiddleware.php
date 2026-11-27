@@ -7,12 +7,12 @@ use MicroApiFramework\Exceptions\ResponseException;
 use MicroApiFramework\Http\HttpStatus;
 use MicroApiFramework\Http\Request;
 use MicroApiFramework\Http\Response;
+use MicroApiFramework\Routing\Route;
 
 class AuthorizationMiddleware implements MiddlewareInterface {
 
     public function __construct(
-        protected AuthorizationInterface $authorizationHandler,
-        protected string $requiredRole
+        protected Route $route,
     ) {}
 
     public function handle(Request $request, callable $next): Response {
@@ -24,7 +24,11 @@ class AuthorizationMiddleware implements MiddlewareInterface {
                 statusCode: HttpStatus::UNAUTHORIZED
             );
         }
-        if (!$this->authorizationHandler->isGranted($user, $this->requiredRole)) {
+        $requiredRole = $this->route->getRole();
+        if (empty($requiredRole)) {
+            throw new ResponseException(debugMsg: 'Required param \'role\' is not defined for authorization handler in route definition.');
+        }
+        if (!$this->route->getAuthorizationHandler()->isGranted($user, $requiredRole)) {
             throw new ResponseException(
                 errorMsg: 'Forbidden',
                 statusCode: HttpStatus::FORBIDDEN

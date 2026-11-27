@@ -31,14 +31,26 @@ class Config {
         $this->routes = new RouteCollection();
         if (isset($config['routes'])) {
             foreach ($config['routes'] ?? [] as $route) {
-                $authenticator = $route['authenticator'] ?? null;
+                $authentication = $route['authentication_handler'] ?? null;
+                $authorization = $route['authorization_handler'] ?? null;
                 $role = $route['role'] ?? null;
                 $queryParams = $route['queryParams'] ?? [];
                 $body = $route['body'] ?? [];
-                $this->routes->add($route['name'], new Route($route['method'], $route['path'], $authenticator, $role, $route['controller'], $route['action'], $queryParams, $body));
+                $this->routes->add($route['name'], 
+                    new Route($route['method'], 
+                        $route['path'], 
+                        $authentication, 
+                        $authorization, 
+                        $role, 
+                        $route['controller'], 
+                        $route['action'], 
+                        $queryParams, 
+                        $body
+                    )
+                );
             }
         } else {
-            throw new Exception("Routes are not defined in config.");
+            throw new Exception('Routes are not defined in config.');
         }
     }
 
