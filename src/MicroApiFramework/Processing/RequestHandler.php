@@ -4,7 +4,6 @@ namespace MicroApiFramework\Processing;
 
 use Error;
 use Exception;
-use MicroApiFramework\Auth\Authorization\RoleAuthorization;
 use MicroApiFramework\Auth\Middleware\AuthenticationMiddleware;
 use MicroApiFramework\Auth\Middleware\AuthorizationMiddleware;
 use MicroApiFramework\Config\Config;
@@ -52,11 +51,11 @@ class RequestHandler {
         $handler = [$controller, $this->route->getAction()];
         $params = $this->route->getUriParams($this->request->getUri());
         try {
-            $authenticationHandler = $this->route->getAuthenticationHandler($this->request);
+            $authenticationHandler = $this->route->getAuthEntity()->getAuthenticationHandler($this->request);
             if (!is_null($authenticationHandler)) {
                 $authentication = new AuthenticationMiddleware($this->config, $authenticationHandler);
                 $next = fn() => call_user_func_array($handler, array_values($params));
-                $authorizationHandler = $this->route->getAuthorizationHandler();
+                $authorizationHandler = $this->route->getAuthEntity()->getAuthorizationHandler();
                 if (!is_null($authorizationHandler)) {
                     $authorization = new AuthorizationMiddleware($this->route);
                     $next = fn() => $authorization->handle($this->request, $next);

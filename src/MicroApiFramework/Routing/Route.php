@@ -2,9 +2,7 @@
 
 namespace MicroApiFramework\Routing;
 
-use Error;
-use MicroApiFramework\Auth\Authentication\AuthenticatorInterface;
-use MicroApiFramework\Auth\Authorization\AuthorizationInterface;
+use MicroApiFramework\Auth\AuthEntity;
 use MicroApiFramework\Exceptions\ResponseException;
 use MicroApiFramework\Http\Request;
 use MicroApiFramework\Processing\Controller;
@@ -14,11 +12,9 @@ class Route {
     public function __construct(
         protected string $method,
         protected string $path,
-        protected ?string $authentication,
-        protected ?string $authorization,
-        protected ?string $role,
         protected string $controller,
         protected string $action,
+        protected ?AuthEntity $authEntity,
         protected array $queryParams,
         protected array $body
     ) {}
@@ -27,44 +23,19 @@ class Route {
         return $this->method;
     }
 
-    public function getAuthenticationHandler(Request $request): AuthenticatorInterface {
-        if (!is_null($this->authentication)) {
-            try {
-                return new $this->authentication($request);
-            } catch (Error $ex) {
-                throw new ResponseException(
-                    debugMsg: "Invalid authencation handler: {$ex->getMessage()}",
-                    trace: $ex->getTrace()
-                );
-            }
-        }
-        throw new ResponseException(debugMsg: 'Missing authencation handler.');
-    }
-
-    public function getAuthorizationHandler(): AuthorizationInterface {
-        if (!is_null($this->authorization)) {
-            try {
-                return new $this->authorization();
-            } catch (Error $ex) {
-                throw new ResponseException(
-                    debugMsg: "Invalid authorization handler: {$ex->getMessage()}",
-                    trace: $ex->getTrace()
-                );
-            }
-        }
-        throw new ResponseException(debugMsg: 'Missing authorization handler.');
-    }
-
-    public function getRole(): string {
-        return $this->role ?? '';
-    }
-
     public function getControllerObject(Request $request): Controller {
         return new $this->controller($request);
     }
 
     public function getAction(): string {
         return $this->action;
+    }
+
+    public function getAuthEntity(): AuthEntity {
+        if (!is_null($this->authEntity)) {
+            return $this->authEntity;
+        }
+        throw new ResponseException(debugMsg: 'Auth entity unavailable.');
     }
 
     public function getQueryParams(): array {

@@ -7,6 +7,12 @@ database:
   user: root
   password: root
 
+authEntities:
+  auth1:
+    authenticationHandler: MicroApiFramework\Auth\Authentication\ApiKeyAuthenticator
+    authorizationHandler: MicroApiFramework\Auth\Authorization\RoleAuthorization
+    role: ROLE_USER
+      
 routes:
   - name: getAllUsers
     method: GET
@@ -26,8 +32,6 @@ routes:
   - name: getUser
     method: GET
     path: /users/{id}
-    authentication_handler: MicroApiFramework\Auth\Authentication\ApiKeyAuthenticator
-    authorization_handler: MicroApiFramework\Auth\Authorization\RoleAuthorization
-    role: ROLE_USER
+    authEntity: auth12
     controller: ExampleApp\Controllers\ExampleController
     action: show

@@ -3,6 +3,7 @@
 namespace MicroApiFramework\Config;
 
 use Exception;
+use MicroApiFramework\Auth\AuthEntity;
 use MicroApiFramework\Routing\Route;
 use Symfony\Component\Yaml\Yaml;
 
@@ -28,22 +29,31 @@ class Config {
                 port: $config['database']['port'] ?? 3306
             );
         }
+        
+        $authEntities = [];
+        if (isset($config['authEntities'])) {
+            foreach ($config['authEntities'] as $name => $entity) {
+                $authEntities[$name] = new AuthEntity(
+                    $entity['authenticationHandler'] ?? null,
+                    $entity['authorizationHandler'] ?? null,
+                    $entity['role'] ?? null
+                );
+            }
+        }
+
         $this->routes = new RouteCollection();
         if (isset($config['routes'])) {
             foreach ($config['routes'] ?? [] as $route) {
-                $authentication = $route['authentication_handler'] ?? null;
-                $authorization = $route['authorization_handler'] ?? null;
-                $role = $route['role'] ?? null;
+                $authEntityName = $route['authEntity'] ?? '';
+                $authEntity = $authEntities[$authEntityName] ?? null;
                 $queryParams = $route['queryParams'] ?? [];
                 $body = $route['body'] ?? [];
                 $this->routes->add($route['name'], 
                     new Route($route['method'], 
-                        $route['path'], 
-                        $authentication, 
-                        $authorization, 
-                        $role, 
+                        $route['path'],
                         $route['controller'], 
                         $route['action'], 
+                        $authEntity,
                         $queryParams, 
                         $body
                     )

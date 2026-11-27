@@ -2,7 +2,6 @@
 
 namespace MicroApiFramework\Auth\Middleware;
 
-use MicroApiFramework\Auth\Authorization\AuthorizationInterface;
 use MicroApiFramework\Exceptions\ResponseException;
 use MicroApiFramework\Http\HttpStatus;
 use MicroApiFramework\Http\Request;
@@ -24,11 +23,11 @@ class AuthorizationMiddleware implements MiddlewareInterface {
                 statusCode: HttpStatus::UNAUTHORIZED
             );
         }
-        $requiredRole = $this->route->getRole();
+        $requiredRole = $this->route->getAuthEntity()->getRole();
         if (empty($requiredRole)) {
             throw new ResponseException(debugMsg: 'Required param \'role\' is not defined for authorization handler in route definition.');
         }
-        if (!$this->route->getAuthorizationHandler()->isGranted($user, $requiredRole)) {
+        if (!$this->route->getAuthEntity()->getAuthorizationHandler()->isGranted($user, $requiredRole)) {
             throw new ResponseException(
                 errorMsg: 'Forbidden',
                 statusCode: HttpStatus::FORBIDDEN
