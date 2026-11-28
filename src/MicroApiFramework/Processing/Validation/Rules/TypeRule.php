@@ -13,19 +13,19 @@ class TypeRule extends ValidationRule {
     ) {}
 
     public function validate(array $data): bool {
-        if ($this->type == "string" && is_string($data[$this->name])) {
+        if ($this->type == 'string' && is_string($data[$this->name])) {
             return true;
         }
-        if ($this->type == "int" && filter_var($data[$this->name], FILTER_VALIDATE_INT)) {
+        if ($this->type == 'int' && filter_var($data[$this->name], FILTER_VALIDATE_INT)) {
             return true;
         }
-        if ($this->type == "int" && is_float($data[$this->name])) {
+        if ($this->type == 'float' && is_float($data[$this->name])) {
             return true;
         }
-        if ($this->type == "bool" && is_bool($data[$this->name])) {
+        if ($this->type == 'bool' && is_bool($data[$this->name])) {
             return true;
         }
-        if ($this->type == "array" && is_array($data[$this->name])) {
+        if ($this->type == 'array' && is_array($data[$this->name])) {
             return true;
         }
         return false;

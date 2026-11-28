@@ -27,7 +27,7 @@ class AuthorizationMiddleware implements MiddlewareInterface {
         if (empty($requiredRole)) {
             throw new ResponseException(debugMsg: 'Required param \'role\' is not defined for authorization handler in route definition.');
         }
-        if (!$this->route->getAuthEntity()->getAuthorizationHandler()->isGranted($user, $requiredRole)) {
+        if (!$this->route->getAuthEntity()->getAuthorizationHandler($request)->isGranted($requiredRole)) {
             throw new ResponseException(
                 errorMsg: 'Forbidden',
                 statusCode: HttpStatus::FORBIDDEN

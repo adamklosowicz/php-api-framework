@@ -3,8 +3,9 @@
 namespace MicroApiFramework\Auth;
 
 use Error;
-use MicroApiFramework\Auth\Authentication\AuthenticatorInterface;
-use MicroApiFramework\Auth\Authorization\AuthorizationInterface;
+use MicroApiFramework\Auth\Authentication\AbstractAuthenticator;
+use MicroApiFramework\Auth\Authorization\AbstractAuthorization;
+use MicroApiFramework\Config\Config;
 use MicroApiFramework\Exceptions\ResponseException;
 use MicroApiFramework\Http\Request;
 
@@ -26,10 +27,10 @@ class AuthEntity {
         return $this->authorizationRequired;
     }
 
-    public function getAuthenticationHandler(Request $request): AuthenticatorInterface {
+    public function getAuthenticationHandler(Config $config, Request $request): AbstractAuthenticator {
         if (!is_null($this->authenticationHandler)) {
             try {
-                return new $this->authenticationHandler($request);
+                return new $this->authenticationHandler($config, $request);
             } catch (Error $ex) {
                 throw new ResponseException(
                     debugMsg: "Invalid authencation handler: {$ex->getMessage()}",
@@ -40,10 +41,10 @@ class AuthEntity {
         throw new ResponseException(debugMsg: 'Missing authencation handler.');
     }
 
-    public function getAuthorizationHandler(): AuthorizationInterface {
+    public function getAuthorizationHandler(Request $request): AbstractAuthorization {
         if (!is_null($this->authorizationHandler)) {
             try {
-                return new $this->authorizationHandler();
+                return new $this->authorizationHandler($request);
             } catch (Error $ex) {
                 throw new ResponseException(
                     debugMsg: "Invalid authorization handler: {$ex->getMessage()}",

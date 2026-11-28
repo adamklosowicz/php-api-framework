@@ -14,10 +14,9 @@ class RequiredRule extends ValidationRule {
 
     public function validate(mixed $data): bool {
         return $this->expected && isset($data[$this->name]) || !$this->expected;
-
     }
 
     public function getErrorMsg(): string {
-        return "Required field missing";
+        return 'Missing required field.';
     }
 }

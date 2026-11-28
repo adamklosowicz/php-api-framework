@@ -4,14 +4,12 @@ namespace MicroApiFramework\Auth\Authentication;
 
 use MicroApiFramework\Auth\Token\TokenRepositoryFactory;
 use MicroApiFramework\Auth\User\UserInterface;
-use MicroApiFramework\Config\Config;
 use MicroApiFramework\Exceptions\ResponseException;
-use MicroApiFramework\Http\Request;
 
-class BearerAuthenticator implements AuthenticatorInterface {
+class BearerAuthenticator extends AbstractAuthenticator {
     
-    public function authenticate(Config $config, Request $request): ?UserInterface {
-        $authorization = $request->getHeader('Authorization');
+    public function authenticate(): ?UserInterface {
+        $authorization = $this->request->getHeader('Authorization');
 
         preg_match('/^Bearer\s+(\S+)$/i', $authorization, $matches);
 
@@ -21,7 +19,7 @@ class BearerAuthenticator implements AuthenticatorInterface {
             throw new ResponseException('Missing bearer token.');
         }
 
-        $provider = TokenRepositoryFactory::create($config, "database");
+        $provider = TokenRepositoryFactory::create($this->config, "database");
         $token = $provider->findByHash($token);
 
         if (is_null($token)) {

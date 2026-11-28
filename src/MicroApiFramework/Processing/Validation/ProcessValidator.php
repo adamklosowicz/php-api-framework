@@ -22,7 +22,7 @@ class ProcessValidator {
     public static function validateController(mixed $controller): void {
         if (!$controller instanceof Controller) {
             throw new ResponseException(
-                debugMsg: "Route controller has wrong implementation."
+                debugMsg: 'Route controller has wrong implementation.'
             );
         }
     }
@@ -30,7 +30,7 @@ class ProcessValidator {
     public static function validateResponse(mixed $response): void {
         if (!$response instanceof Response) {
             throw new ResponseException(
-                debugMsg: "Request handler must return a Response instance."
+                debugMsg: 'Request handler must return a Response instance.'
             );
         }
     }

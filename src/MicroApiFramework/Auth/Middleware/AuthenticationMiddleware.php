@@ -19,8 +19,8 @@ class AuthenticationMiddleware implements MiddlewareInterface {
     public function handle(Request $request, callable $next): Response {
         $user = $this->route
             ->getAuthEntity()
-            ->getAuthenticationHandler($request)
-            ->authenticate($this->config, $request);
+            ->getAuthenticationHandler($this->config, $request)
+            ->authenticate();
 
         if (is_null($user)) {
             throw new ResponseException(

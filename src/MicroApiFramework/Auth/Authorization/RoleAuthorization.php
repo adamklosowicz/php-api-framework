@@ -2,12 +2,9 @@
 
 namespace MicroApiFramework\Auth\Authorization;
 
-use MicroApiFramework\Auth\Authorization\AuthorizationInterface;
-use MicroApiFramework\Auth\User\UserInterface;
-
-class RoleAuthorization implements AuthorizationInterface {
+class RoleAuthorization extends AbstractAuthorization {
     
-    public function isGranted(UserInterface $user, string $permission): bool {
-        return in_array($permission, $user->getRoles());
+    public function isGranted(string $permission): bool {
+        return in_array($permission, $this->request->getUser()->getRoles());
     }
 }
