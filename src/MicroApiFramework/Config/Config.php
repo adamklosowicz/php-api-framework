@@ -49,21 +49,17 @@ class Config {
 
         $this->routes = new RouteCollection();
         if (isset($config['routes'])) {
-            foreach ($config['routes'] ?? [] as $route) {
+            foreach ($config['routes'] ?? [] as $name => $route) {
                 $authEntityName = $route['authEntity'] ?? '';
                 $authEntity = $authEntities[$authEntityName] ?? null;
                 $queryParams = $route['queryParams'] ?? [];
                 $body = $route['body'] ?? [];
 
-                [$keyExists, $msg] = $this->keyExists('name', $route, 'Missing route name in config.');
-                if (!$keyExists) {
-                    throw new Exception($msg);
-                }
-                [$keysExist, $msg] = $this->keysExist(['path', 'controller', 'action'], $route, "Missing required param '<placeholder>' for route '{$route['name']}'.");
+                [$keysExist, $msg] = $this->keysExist(['path', 'controller', 'action'], $route, "Missing required param '<placeholder>' for route '{$name}'.");
                 if (!$keysExist) {
                     throw new Exception($msg);
                 }
-                $this->routes->add($route['name'], 
+                $this->routes->add($name, 
                     new Route(
                         $route['method'] ?? 'GET', 
                         $route['path'],

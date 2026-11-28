@@ -22,15 +22,8 @@ class Validator {
 
     public static function validate(array $fields, array $data, string $fieldsType = 'query'): void {
         $issues = [];
-        $i = 0;
 
-        foreach ($fields as $field) {
-            if (!isset($field['name'])) {
-                throw new ResponseException(
-                    debugMsg: "Mandatory property 'name' is missing for field[{$i}] in {$fieldsType}!",
-                );
-            }
-            $name = $field['name'];
+        foreach ($fields as $name => $field) {
             $type = $field['type'] ?? 'string';
 
             foreach (self::$orderedRuleMap as $rule => $class) {
@@ -46,7 +39,6 @@ class Validator {
                     break; // means that the field is optional and was not provided
                 }
             }
-            $i++;
         }
         if (!empty($issues)) {
             throw new ResponseException(

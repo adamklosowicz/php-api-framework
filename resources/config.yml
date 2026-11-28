@@ -14,25 +14,25 @@ authEntities:
     role: ROLE_USER
       
 routes:
-  - name: getAllUsers
+  getAllUsers:
     method: GET
     path: /users
     controller: ExampleApp\Controllers\ExampleController
     action: index
     queryParams:
-      - name: name
+      name:
         required: true
         type: string
-      - name: age
+      age:
         required: false
         type: int
         min: 0
         max: 99
-      - name: zip
+      zip:
         required: false
         pattern: '#^[0-9]{2}\-[0-9]{3}$#'
 
-  - name: getUser
+  getUser:
     method: GET
     path: /users/{id}
     controller: ExampleApp\Controllers\ExampleController
