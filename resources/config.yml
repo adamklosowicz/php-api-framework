@@ -9,32 +9,34 @@ database:
 
 authEntities:
   auth1:
+    tokenRepository: database
     authenticationHandler: MicroApiFramework\Auth\Authentication\ApiKeyAuthenticator
     authorizationHandler: MicroApiFramework\Auth\Authorization\RoleAuthorization
     role: ROLE_USER
       
 routes:
-  getAllUsers:
-    method: GET
-    path: /users
-    controller: ExampleApp\Controllers\ExampleController
-    action: index
-    queryParams:
-      name:
-        required: true
-        type: string
-      age:
-        required: false
-        type: int
-        min: 0
-        max: 99
-      zip:
-        required: false
-        pattern: '#^[0-9]{2}\-[0-9]{3}$#'
+  v1:
+    getAllUsersV1:
+      method: GET
+      path: /users
+      controller: ExampleApp\Controllers\ExampleController
+      action: index
+      queryParams:
+        name:
+          required: true
+          type: string
+        age:
+          required: false
+          type: int
+          min: 0
+          max: 99
+        zip:
+          required: false
+          pattern: '#^[0-9]{2}\-[0-9]{3}$#'
 
-  getUser:
-    method: GET
-    path: /users/{id}
-    controller: ExampleApp\Controllers\ExampleController
-    action: show
-    authEntity: auth1
+    getUserV1:
+      method: GET
+      path: /users/{id}
+      controller: ExampleApp\Controllers\ExampleController
+      action: show
+      authEntity: auth1

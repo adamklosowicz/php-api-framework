@@ -15,7 +15,7 @@ class ApiKeyAuthenticator extends AbstractAuthenticator {
             throw new ResponseException('Missing API key.');
         }
         
-        $provider = TokenRepositoryFactory::create($this->config, "database");
+        $provider = TokenRepositoryFactory::create($this->config);
         $token = $provider->findByHash($apiKey);
 
         if (is_null($token)) {

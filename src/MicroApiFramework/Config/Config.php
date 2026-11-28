@@ -49,27 +49,29 @@ class Config {
 
         $this->routes = new RouteCollection();
         if (isset($config['routes'])) {
-            foreach ($config['routes'] ?? [] as $name => $route) {
-                $authEntityName = $route['authEntity'] ?? '';
-                $authEntity = $authEntities[$authEntityName] ?? null;
-                $queryParams = $route['queryParams'] ?? [];
-                $body = $route['body'] ?? [];
+            foreach ($config['routes'] ?? [] as $version => $routes) {
+                foreach ($routes as $name => $route) {
+                    $authEntityName = $route['authEntity'] ?? '';
+                    $authEntity = $authEntities[$authEntityName] ?? null;
+                    $queryParams = $route['queryParams'] ?? [];
+                    $body = $route['body'] ?? [];
 
-                [$keysExist, $msg] = $this->keysExist(['path', 'controller', 'action'], $route, "Missing required param '<placeholder>' for route '{$name}'.");
-                if (!$keysExist) {
-                    throw new Exception($msg);
+                    [$keysExist, $msg] = $this->keysExist(['path', 'controller', 'action'], $route, "Missing required param '<placeholder>' for route '{$name}'.");
+                    if (!$keysExist) {
+                        throw new Exception($msg);
+                    }
+                    $this->routes->add($name,
+                        new Route(
+                            $route['method'] ?? 'GET', 
+                            str_replace('//', '/', '/' . $version . '/' . $route['path']),
+                            $route['controller'], 
+                            $route['action'], 
+                            $authEntity,
+                            $queryParams, 
+                            $body
+                        )
+                    );
                 }
-                $this->routes->add($name, 
-                    new Route(
-                        $route['method'] ?? 'GET', 
-                        $route['path'],
-                        $route['controller'], 
-                        $route['action'], 
-                        $authEntity,
-                        $queryParams, 
-                        $body
-                    )
-                );
             }
         } else {
             throw new Exception('Routes are not defined in config.');

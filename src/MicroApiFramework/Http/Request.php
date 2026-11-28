@@ -14,7 +14,9 @@ class Request {
         protected array $headers,
         protected array $queryParams,
         protected array $body
-    ) {}
+    ) {
+        $this->uri = $this->removeTrailingChar($uri);
+    }
 
     public static function capture(): self {
         $body = json_decode(file_get_contents('php://input'), true) ?? [];
@@ -63,5 +65,12 @@ class Request {
 
     public function isAuthenticated(): bool {
         return !is_null($this->user);
+    }
+    
+    protected function removeTrailingChar(string $string, string $char = '/'): string {
+        if (str_ends_with($string, $char)) {
+            return substr($string, 0, -strlen($char));
+        }
+        return $string;
     }
 }

@@ -19,7 +19,7 @@ class BearerAuthenticator extends AbstractAuthenticator {
             throw new ResponseException('Missing bearer token.');
         }
 
-        $provider = TokenRepositoryFactory::create($this->config, "database");
+        $provider = TokenRepositoryFactory::create($this->config);
         $token = $provider->findByHash($token);
 
         if (is_null($token)) {

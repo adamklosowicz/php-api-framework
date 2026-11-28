@@ -8,9 +8,9 @@ use MicroApiFramework\Exceptions\ResponseException;
 
 class TokenRepositoryFactory {
 
-    public static function create(Config $config, string $type): TokenRepositoryInterface {
+    public static function create(Config $config, string $type = 'database'): TokenRepositoryInterface {
         return match ($type) {
-            "database" => self::getDatabaseRepository($config),
+            'database' => self::getDatabaseRepository($config),
             default => throw new ResponseException(debugMsg: 'Invalid token repository')
         };
     }
