@@ -44,7 +44,7 @@ class AuthEntity {
     public function getAuthorizationHandler(Request $request): AbstractAuthorization {
         if (!is_null($this->authorizationHandler)) {
             try {
-                return new $this->authorizationHandler($request);
+                return new $this->authorizationHandler($this, $request);
             } catch (Error $ex) {
                 throw new ResponseException(
                     debugMsg: "Invalid authorization handler: {$ex->getMessage()}",

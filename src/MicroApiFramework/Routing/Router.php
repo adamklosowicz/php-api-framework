@@ -14,8 +14,10 @@ class Router {
     ) {}
 
     public function process(Request $request): Response {
-        $route = $this->config->getRoutes()->find($request->getMethod(), $request->getUri());
-        $handler = new RequestHandler($this->config, $route, $request);
+        $route = $this->config
+            ->getRoutes()
+            ->find($request->getMethod(), $request->getUri());
+        $handler = new RequestHandler($this->config, $request, $route);
         return $handler->process();
     }
 }

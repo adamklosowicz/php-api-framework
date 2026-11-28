@@ -20,8 +20,8 @@ class RequestHandler {
 
     public function __construct(
         protected Config $config,
-        protected ?Route $route,
-        protected Request $request
+        protected Request $request,
+        protected ?Route $route
     ) {}
     
     public function process(): Response {
